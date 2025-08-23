@@ -1,0 +1,33 @@
+# Trading Agent Configuration
+trading:
+  mode: "paper"  # paper or live
+  symbols: ["AAPL", "GOOGL", "MSFT", "TSLA", "AMZN"]
+  position_size: 1000  # USD amount per trade
+  stop_loss_percent: 2.0
+  max_positions: 5
+  
+# Technical Analysis Parameters
+indicators:
+  rsi:
+    period: 14
+    oversold: 30
+    overbought: 70
+  macd:
+    fast_period: 12
+    slow_period: 26
+    signal_period: 9
+
+# Data Collection
+data:
+  update_interval: 60  # seconds
+  lookback_days: 30
+  
+# Risk Management
+risk:
+  max_daily_loss: 500  # USD
+  max_position_size: 2000  # USD
+  
+# Dashboard
+dashboard:
+  port: 8501
+  refresh_interval: 30  # seconds
