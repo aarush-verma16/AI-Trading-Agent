@@ -1,8 +1,8 @@
-# 🤖 AI Trading Agent
+# AI Trading Agent
 
 A simplified, production-ready AI trading agent built with Python for real-time automated trading with Alpaca API integration. Streamlined for minimal complexity while maintaining core functionality.
 
-## 🌟 Features
+## Features
 
 - **Real-time Data Collection**: Live market data via Alpaca API
 - **Technical Analysis**: RSI-based trading signals using TA-Lib
@@ -12,7 +12,7 @@ A simplified, production-ready AI trading agent built with Python for real-time 
 - **Paper & Live Trading**: Support for both paper and live trading modes
 - **Clean Architecture**: Minimal, maintainable codebase
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ai_trading_agent/
@@ -48,33 +48,13 @@ ai_trading_agent/
 ├── logs/                        # Log files (created at runtime)
 ├── .env.example                 # Environment template
 ├── .gitignore                   # Git ignore rules
-├── .dockerignore                # Docker ignore rules
-├── Dockerfile                   # Docker configuration
-├── docker-compose.yml           # Docker Compose setup
 ├── requirements.txt             # Python dependencies
 └── main.py                      # Entry point
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
-### Option 1: Docker Deployment (Recommended)
-
-```bash
-# 1. Clone the project
-cd ai_trading_agent
-
-# 2. Copy and configure environment
-cp .env.example .env
-# Edit .env with your API keys
-
-# 3. Run with Docker Compose
-docker-compose up -d
-
-# 4. View logs
-docker-compose logs -f ai-trading-agent
-```
-
-### Option 2: Local Installation
+### Installation
 
 ```bash
 # 1. Clone the project
@@ -91,7 +71,7 @@ cp .env.example .env
 python main.py
 ```
 
-## ⚙️ Configuration
+## Configuration
 
 ### 1. Environment Setup
 Copy the example environment file:
@@ -128,34 +108,7 @@ NEWS_API_KEY=your_newsapi_key_here
 1. Sign up at [NewsAPI](https://newsapi.org/)
 2. Get your free API key for news sentiment analysis
 
-## 🐳 Docker Deployment
-
-### Quick Start
-```bash
-docker-compose up -d
-```
-
-### Manual Docker Commands
-```bash
-# Build image
-docker build -t ai-trading-agent .
-
-# Run container
-docker run -d \
-  --name ai-trading-agent \
-  --env-file .env \
-  -v $(pwd)/logs:/app/logs \
-  -v $(pwd)/data:/app/data \
-  ai-trading-agent
-```
-
-### Docker Features
-- Persistent logging via volume mounts
-- Health checks for monitoring
-- Automatic restart on failure
-- Optimized image with TA-Lib pre-installed
-
-## 🎯 Trading Strategy
+## Trading Strategy
 
 ### Core Logic
 - **Buy Signal**: RSI < 30 (oversold condition)
@@ -168,7 +121,7 @@ docker run -d \
 - Market hours validation
 - Position size limits based on account balance
 
-## 📝 Logging
+## Logging
 
 Simple logging system with:
 - **Console Output**: Real-time trading activity
@@ -176,13 +129,13 @@ Simple logging system with:
 - **Trade Tracking**: All orders and executions logged
 - **Error Handling**: Comprehensive error logging
 
-## 📚 Documentation
+## Documentation
 
 - **[API Documentation](docs/API.md)**: Core API usage and examples
 - **[Configuration Guide](docs/CONFIGURATION.md)**: Environment setup and parameters
-- **[Deployment Guide](docs/DEPLOYMENT.md)**: Docker deployment instructions
+- **[Deployment Guide](docs/DEPLOYMENT.md)**: Deployment instructions
 
-## 🧪 Testing
+## Testing
 
 Test the installation:
 ```bash
@@ -196,7 +149,7 @@ python -c "from src.data.alpaca_client import AlpacaClient; print('Alpaca OK')"
 python -c "from src.analysis.technical_indicators import TechnicalIndicators; print('TA-Lib OK')"
 ```
 
-## 🔍 Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -213,9 +166,8 @@ pip install TA-Lib
 
 **Permissions:**
 - Ensure write permissions for `logs/` directory
-- Check Docker volume permissions
 
-## 🛡️ Risk Management
+## Risk Management
 
 **Built-in Protections:**
 - 2% automatic stop-loss protection
@@ -229,7 +181,7 @@ pip install TA-Lib
 - Ensure compliance with local regulations
 - Consult professionals for tax implications
 
-## 🤝 Development
+## Development
 
 **Code Style:**
 - Follow PEP 8 guidelines
@@ -245,4 +197,4 @@ pip install TA-Lib
 
 ---
 
-**⚠️ Risk Warning**: Trading involves substantial risk of loss. This software is provided for educational purposes. Always test with paper trading first and never risk more than you can afford to lose.
+**Important Risk Warning**: Trading involves substantial risk of loss. This software is provided for educational purposes. Always test with paper trading first and never risk more than you can afford to lose.

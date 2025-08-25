@@ -1,36 +1,29 @@
 # Deployment Guide
 
-## Docker Deployment
+## Local Deployment
 
 ### Prerequisites
-- Docker and Docker Compose installed
+- Python 3.8 or higher
+- pip package manager
 - API keys configured in `.env` file
 
-### Quick Start
+### Installation Steps
 ```bash
-# Build and run with Docker Compose
-docker-compose up -d
+# 1. Clone or download the project
+cd ai_trading_agent
 
-# View logs
-docker-compose logs -f ai-trading-agent
+# 2. Install dependencies
+pip install -r requirements.txt
 
-# Stop the service
-docker-compose down
-```
+# 3. Configure environment
+cp .env.example .env
+# Edit .env with your API keys
 
-### Manual Docker Build
-```bash
-# Build the image
-docker build -t ai-trading-agent .
+# 4. Run the setup script
+python scripts/setup.py
 
-# Run the container
-docker run -d \
-  --name ai-trading-agent \
-  --env-file .env \
-  -v $(pwd)/logs:/app/logs \
-  -v $(pwd)/data:/app/data \
-  -p 8000:8000 \
-  ai-trading-agent
+# 5. Start the trading agent
+python main.py
 ```
 
 ### Environment Variables
@@ -44,12 +37,24 @@ POSITION_SIZE=1000
 STOP_LOSS_PERCENT=2.0
 ```
 
-### Health Checks
-The container includes health checks to monitor the application status.
+### Running as a Service
 
-### Volumes
-- `./logs:/app/logs` - Persistent logging
-- `./data:/app/data` - Data storage
+#### Windows (using Task Scheduler)
+1. Open Task Scheduler
+2. Create Basic Task
+3. Set trigger (e.g., at startup)
+4. Set action to start your Python script
 
-### Ports
-- `8000` - Reserved for future API endpoints
+#### Linux/Mac (using systemd or cron)
+```bash
+# Add to crontab for startup
+@reboot cd /path/to/ai_trading_agent && python main.py
+
+# Or create a systemd service
+sudo systemctl enable your-trading-agent.service
+```
+
+### Monitoring
+- Logs are stored in `logs/trading.log`
+- Console output shows real-time activity
+- Check `logs/` directory for detailed trading history

@@ -1,15 +1,23 @@
 """
 Technical indicators module using TA-Lib for market analysis.
 
-This module provides comprehensive technical analysis indicators including RSI,
-MACD, moving averages, and other popular indicators used for generating
-trading signals. All calculations use TA-Lib for accuracy and performance.
+This is where we do the math on stock prices to figure out what's happening.
+We calculate things like RSI (is a stock oversold or overbought?) and MACD
+(is momentum shifting?). Think of these as the gauges on your car dashboard,
+but for trading.
 """
 
 import pandas as pd
 import numpy as np
 from typing import Dict, List, Tuple, Optional, Any
-import talib
+
+# Try to import talib, fall back to manual calculation if not available
+try:
+    import talib
+    HAS_TALIB = True
+except ImportError:
+    HAS_TALIB = False
+    print("TA-Lib not available, using manual calculations")
 
 from ..monitoring.logger import logger
 from ..utils.config import config
@@ -17,10 +25,11 @@ from ..utils.config import config
 
 class TechnicalIndicators:
     """
-    Technical analysis indicators calculator using TA-Lib.
+    Your technical analysis toolkit.
     
-    Provides methods to calculate various technical indicators and generate
-    trading signals based on indicator values and thresholds.
+    This class handles all the number crunching for technical indicators.
+    Feed it price data, and it'll tell you what the indicators are saying
+    about whether to buy, sell, or just wait and see.
     """
     
     def __init__(self):
@@ -56,20 +65,34 @@ class TechnicalIndicators:
             if period is None:
                 period = self.rsi_period
             
-            # Convert to numpy array for TA-Lib
-            price_array = prices.values.astype(float)
-            
-            # Calculate RSI using TA-Lib
-            rsi_values = talib.RSI(price_array, timeperiod=period)
-            
-            # Convert back to pandas Series with original index
-            rsi_series = pd.Series(rsi_values, index=prices.index, name='RSI')
-            
-            return rsi_series
+            if HAS_TALIB:
+                # Use TA-Lib if available
+                price_array = prices.values.astype(float)
+                rsi_values = talib.RSI(price_array, timeperiod=period)
+                return pd.Series(rsi_values, index=prices.index, name='RSI')
+            else:
+                # Manual RSI calculation
+                return self._calculate_rsi_manual(prices, period)
             
         except Exception as e:
-            logger.log_error("RSI_CALCULATION", e, {"period": period})
-            return pd.Series(dtype=float)
+            print(f"Error calculating RSI: {e}")
+            return pd.Series([np.nan] * len(prices), index=prices.index, name='RSI')
+    
+    def _calculate_rsi_manual(self, prices: pd.Series, period: int) -> pd.Series:
+        """
+        Manual RSI calculation when TA-Lib is not available.
+        
+        RSI = 100 - (100 / (1 + RS))
+        RS = Average Gain / Average Loss
+        """
+        delta = prices.diff()
+        gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
+        loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
+        
+        rs = gain / loss
+        rsi = 100 - (100 / (1 + rs))
+        
+        return pd.Series(rsi, index=prices.index, name='RSI')
     
     def calculate_macd(self, prices: pd.Series, fast_period: int = None,
                       slow_period: int = None, signal_period: int = None) -> Dict[str, pd.Series]:

@@ -23,23 +23,23 @@ def create_directories():
         "reports"
     ]
     
-    print("📁 Creating directories...")
+    print("Creating directories...")
     for directory in directories:
         Path(directory).mkdir(exist_ok=True)
-        print(f"  ✅ Created: {directory}/")
+        print(f"  Created: {directory}/")
 
 
 def install_dependencies():
     """Install Python dependencies from requirements.txt."""
-    print("📦 Installing dependencies...")
+    print("Installing dependencies...")
     
     try:
         subprocess.check_call([
             sys.executable, "-m", "pip", "install", "-r", "requirements.txt"
         ])
-        print("  ✅ Dependencies installed successfully")
+        print("  Dependencies installed successfully")
     except subprocess.CalledProcessError as e:
-        print(f"  ❌ Failed to install dependencies: {e}")
+        print(f"  Failed to install dependencies: {e}")
         return False
     
     return True
@@ -47,26 +47,26 @@ def install_dependencies():
 
 def setup_environment():
     """Setup environment configuration."""
-    print("⚙️ Setting up environment...")
+    print("Setting up environment...")
     
     # Check if .env exists
     if not Path(".env").exists():
         if Path(".env.example").exists():
             shutil.copy(".env.example", ".env")
-            print("  ✅ Created .env file from .env.example")
-            print("  ⚠️  Please edit .env file with your API keys")
+            print("  Created .env file from .env.example")
+            print("  Please edit .env file with your API keys")
         else:
-            print("  ❌ .env.example not found")
+            print("  .env.example not found")
             return False
     else:
-        print("  ✅ .env file already exists")
+        print("  .env file already exists")
     
     return True
 
 
 def validate_configuration():
     """Validate configuration files."""
-    print("🔍 Validating configuration...")
+    print("Validating configuration...")
     
     # Check config.yaml
     config_path = Path("config/config.yaml")
@@ -74,12 +74,12 @@ def validate_configuration():
         try:
             with open(config_path, 'r') as file:
                 yaml.safe_load(file)
-            print("  ✅ config.yaml is valid")
+            print("  config.yaml is valid")
         except yaml.YAMLError as e:
-            print(f"  ❌ config.yaml is invalid: {e}")
+            print(f"  config.yaml is invalid: {e}")
             return False
     else:
-        print("  ❌ config/config.yaml not found")
+        print("  config/config.yaml not found")
         return False
     
     # Check logging.yaml
@@ -88,12 +88,12 @@ def validate_configuration():
         try:
             with open(logging_path, 'r') as file:
                 yaml.safe_load(file)
-            print("  ✅ logging.yaml is valid")
+            print("  logging.yaml is valid")
         except yaml.YAMLError as e:
-            print(f"  ❌ logging.yaml is invalid: {e}")
+            print(f"  logging.yaml is invalid: {e}")
             return False
     else:
-        print("  ❌ config/logging.yaml not found")
+        print("  config/logging.yaml not found")
         return False
     
     return True
@@ -101,11 +101,11 @@ def validate_configuration():
 
 def check_api_keys():
     """Check if API keys are configured."""
-    print("🔑 Checking API configuration...")
+    print("Checking API configuration...")
     
     env_path = Path(".env")
     if not env_path.exists():
-        print("  ❌ .env file not found")
+        print("  .env file not found")
         return False
     
     required_keys = ["ALPACA_API_KEY", "ALPACA_SECRET_KEY"]
@@ -120,10 +120,10 @@ def check_api_keys():
             missing_required.append(key)
     
     if missing_required:
-        print(f"  ❌ Missing required API keys: {', '.join(missing_required)}")
+        print(f"  Missing required API keys: {', '.join(missing_required)}")
         return False
     else:
-        print("  ✅ Required API keys configured")
+        print("  Required API keys configured")
     
     missing_optional = []
     for key in optional_keys:
@@ -131,45 +131,45 @@ def check_api_keys():
             missing_optional.append(key)
     
     if missing_optional:
-        print(f"  ⚠️  Optional API keys not configured: {', '.join(missing_optional)}")
+        print(f"  Optional API keys not configured: {', '.join(missing_optional)}")
     
     return True
 
 
 def run_tests():
     """Run basic system tests."""
-    print("🧪 Running basic tests...")
+    print("Running basic tests...")
     
     try:
         # Test imports
         sys.path.append(str(Path.cwd()))
         
         from src.utils.config import config
-        print("  ✅ Configuration module imported")
+        print("  Configuration module imported")
         
         from src.monitoring.logger import logger
-        print("  ✅ Logging module imported")
+        print("  Logging module imported")
         
         from src.analysis.technical_indicators import TechnicalIndicators
-        print("  ✅ Technical indicators module imported")
+        print("  Technical indicators module imported")
         
         # Test TA-Lib
         import talib
-        print("  ✅ TA-Lib imported successfully")
+        print("  TA-Lib imported successfully")
         
         return True
         
     except ImportError as e:
-        print(f"  ❌ Import test failed: {e}")
+        print(f"  Import test failed: {e}")
         return False
     except Exception as e:
-        print(f"  ❌ Test failed: {e}")
+        print(f"  Test failed: {e}")
         return False
 
 
 def main():
     """Main setup function."""
-    print("🤖 AI Trading Agent Setup")
+    print("AI Trading Agent Setup")
     print("=" * 40)
     
     success = True
@@ -200,14 +200,14 @@ def main():
     print("=" * 40)
     
     if success:
-        print("✅ Setup completed successfully!")
+        print("Setup completed successfully!")
         print("\nNext steps:")
         print("1. Edit .env file with your API keys")
         print("2. Review config/config.yaml settings")
         print("3. Run: python scripts/run_agent.py --mode manual")
-        print("4. Or run dashboard: streamlit run dashboard/streamlit_app.py")
+        print("4. Monitor logs in reports/ directory for trading activity")
     else:
-        print("❌ Setup completed with errors!")
+        print("Setup completed with errors!")
         print("Please fix the issues above before running the agent.")
     
     return 0 if success else 1

@@ -2,9 +2,9 @@
 trading:
   mode: "paper"  # paper or live
   symbols: ["AAPL", "GOOGL", "MSFT", "TSLA", "AMZN"]
-  position_size: 1000  # USD amount per trade
+  position_size: 5000  # USD amount per trade (optimized for $100k account)
   stop_loss_percent: 2.0
-  max_positions: 5
+  max_positions: 10  # Allow more positions with larger account
   
 # Technical Analysis Parameters
 indicators:
@@ -24,10 +24,10 @@ data:
   
 # Risk Management
 risk:
-  max_daily_loss: 500  # USD
-  max_position_size: 2000  # USD
+  max_daily_loss: 2000  # USD (2% of account balance)
+  max_position_size: 10000  # USD (10% max per position)
   
-# Dashboard
-dashboard:
-  port: 8501
-  refresh_interval: 30  # seconds
+# Logging configuration
+logging:
+  level: INFO
+  file_rotation: daily

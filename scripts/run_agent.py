@@ -21,7 +21,7 @@ class TradingAgent:
     
     def run(self):
         logger.info("Starting AI Trading Agent")
-        print("🤖 AI Trading Agent Started")
+        print("AI Trading Agent Started")
         print(f"Monitoring symbols: {', '.join(config.symbols)}")
         
         self.running = True
