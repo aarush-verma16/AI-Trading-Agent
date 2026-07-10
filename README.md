@@ -1,5 +1,7 @@
 # AI Trading Agent
 
+NOTE: THIS IS A VERY DUMBDOWNED/VIBE CODED VERSION OF MY ACTUAL TRADING AGENT. 
+
 A simplified, production-ready AI trading agent built with Python for real-time automated trading with Alpaca API integration. Streamlined for minimal complexity while maintaining core functionality.
 
 ## Features
